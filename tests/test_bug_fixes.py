@@ -1,6 +1,8 @@
 #!/usr/bin/python
 # -*- encoding: utf-8 -*-
+import io
 import os
+import zipfile
 
 import psutil
 import pyexcel as pe
@@ -82,3 +84,30 @@ def test_issue_23():
 
 def get_fixtures(filename):
     return os.path.join("tests", "fixtures", filename)
+
+
+def test_multiline_sheet_and_row_boundaries():
+    from pyexcel_odsr.messyods import ODSTableSet
+
+    content = b"""<office:document-content
+        xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0"
+        xmlns:table="urn:oasis:names:tc:opendocument:xmlns:table:1.0">
+      <office:body><office:spreadsheet>
+        <table:table table:name="First">
+          <table:table-row>
+            <table:table-cell office:value-type="float" office:value="42"/>
+          </table:table-row>
+        </table:table>
+        <table:table table:name="Second">
+          <table:table-row><table:table-cell/></table:table-row>
+        </table:table>
+      </office:spreadsheet></office:body>
+    </office:document-content>"""
+    stream = io.BytesIO()
+    with zipfile.ZipFile(stream, "w") as archive:
+        archive.writestr("content.xml", content)
+    stream.seek(0)
+    sheets = ODSTableSet(stream).make_tables()
+    assert [sheet.name for sheet in sheets] == ["First", "Second"]
+    assert list(sheets[0].raw()) == [[("42", "float")]]
+    assert list(sheets[1].raw()) == [[("", "string")]]
