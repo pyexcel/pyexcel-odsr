@@ -34,21 +34,17 @@ ODS_NAMESPACES_TAG_MATCH = re.compile(
     b"(<office:document-content[^>]*>)", re.MULTILINE
 )
 ODS_TABLE_MATCH = re.compile(
-    rb".*?(<table:table.*?<\/.*?:table>).*?", re.MULTILINE
+    rb"(<table:table(?=[\s/>])[^>]*?(?:/>|>.*?</table:table>))", re.DOTALL
 )
-ODS_TABLE_NAME = re.compile(b'.*?table:name="(.*?)".*?')
+ODS_TABLE_NAME = re.compile(b'[^>]*?table:name="(.*?)"')
 ODS_ROW_MATCH = re.compile(
-    rb".*?(<table:table-row.*?<\/.*?:table-row>).*?", re.MULTILINE
+    rb"(<table:table-row(?=[\s/>])[^>]*?(?:/>|>.*?</table:table-row>))", re.DOTALL
 )
 ODS_DOCUMENT_CLOSE_TAG = b"</office:document-content>"
 FODS_NAMESPACES_TAG_MATCH = re.compile(b"(<office:document[^>]*>)", re.DOTALL)
-FODS_TABLE_MATCH = re.compile(
-    rb".*?(<table:table.*?<\/.*?:table>).*?", re.DOTALL
-)
-FODS_TABLE_NAME = re.compile(b'.*?table:name="(.*?)".*?')
-FODS_ROW_MATCH = re.compile(
-    rb".*?(<table:table-row.*?<\/.*?:table-row>).*?", re.DOTALL
-)
+FODS_TABLE_MATCH = ODS_TABLE_MATCH
+FODS_TABLE_NAME = re.compile(b'[^>]*?table:name="(.*?)"')
+FODS_ROW_MATCH = ODS_ROW_MATCH
 FODS_DOCUMENT_CLOSE_TAG = b"</office:document>"
 NS_OPENDOCUMENT_PTTN = "urn:oasis:names:tc:opendocument:xmlns:%s"
 NS_CAL_PTTN = "urn:org:documentfoundation:names:experimental:calc:xmlns:%s"
