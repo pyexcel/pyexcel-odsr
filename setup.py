@@ -59,6 +59,7 @@ CLASSIFIERS = [
     "Programming Language :: Python :: 3.8",
 
     'License :: OSI Approved :: BSD License',
+
 ]
 
 PYTHON_REQUIRES = ">=3.6"
@@ -197,7 +198,7 @@ if __name__ == "__main__":
         keywords=KEYWORDS,
         python_requires=PYTHON_REQUIRES,
         extras_require=EXTRAS_REQUIRE,
-        tests_require=["pytest"],
+        tests_require=["nose"],
         install_requires=INSTALL_REQUIRES,
         packages=PACKAGES,
         include_package_data=True,
