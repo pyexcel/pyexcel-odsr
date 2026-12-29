@@ -177,6 +177,10 @@ class ODSRowSet(object):
         """Iterate over all rows in this sheet."""
         rows = self._row_matcher.findall(self.sheet)
 
+        cell_tags = (
+            _tag(NS_OPENDOCUMENT_TABLE, TABLE_CELL),
+            _tag(NS_OPENDOCUMENT_TABLE, "covered-table-cell"),
+        )
         for row in rows:
             row_data = []
 
@@ -184,7 +188,7 @@ class ODSRowSet(object):
             partial = io.BytesIO(block)
 
             for action, element in etree.iterparse(partial, ("end",)):
-                if element.tag != _tag(NS_OPENDOCUMENT_TABLE, TABLE_CELL):
+                if element.tag not in cell_tags:
                     continue
 
                 cell = _read_cell(element)
