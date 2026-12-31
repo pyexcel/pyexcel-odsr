@@ -1,10 +1,11 @@
 """
-    pyexcel_odsr
-    ~~~~~~~~~~~~~~~~~~~
-    The lower level ods file format handler using messytables
-    :copyright: (c) 2015-2020 by Onni Software Ltd & its contributors
-    :license: New BSD License
+pyexcel_odsr
+~~~~~~~~~~~~~~~~~~~
+The lower level ods file format handler using messytables
+:copyright: (c) 2015-2020 by Onni Software Ltd & its contributors
+:license: New BSD License
 """
+
 from pyexcel_io.io import get_data as read_data
 from pyexcel_io.io import isstream
 from pyexcel_io.plugins import IOPluginInfoChainV2
@@ -21,8 +22,9 @@ IOPluginInfoChainV2(__name__).add_a_reader(
     stream_type="binary",
 ).add_a_reader(
     relative_plugin_class_path="odsr.FODSBook",
+    locations=["file", "memory"],
     file_types=[__FILE_TYPE_FODS__],
-    stream_type="binary",
+    stream_type="text",
 ).add_a_reader(
     relative_plugin_class_path="odsr.ODSBookInContent",
     file_types=[__FILE_TYPE__],
