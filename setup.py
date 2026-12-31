@@ -29,7 +29,7 @@ except (ValueError, UnicodeError, locale.Error):
 
 NAME = "pyexcel-odsr"
 AUTHOR = "C.W."
-VERSION = "0.6.0"
+VERSION = "0.6.1"
 EMAIL = "info@pyexcel.org"
 LICENSE = "New BSD"
 DESCRIPTION = (
@@ -37,7 +37,7 @@ DESCRIPTION = (
     "formats using tailored messytables."
 )
 URL = "https://github.com/pyexcel/pyexcel-odsr"
-DOWNLOAD_URL = "%s/archive/0.6.0.tar.gz" % URL
+DOWNLOAD_URL = "%s/archive/0.6.1.tar.gz" % URL
 FILES = ["README.rst", 'CONTRIBUTORS.rst', "CHANGELOG.rst"]
 KEYWORDS = [
     "python",
@@ -77,8 +77,8 @@ EXTRAS_REQUIRE = {
 PUBLISH_COMMAND = "{0} setup.py sdist bdist_wheel upload -r pypi".format(sys.executable)
 HERE = os.path.abspath(os.path.dirname(__file__))
 
-GS_COMMAND = ("gease pyexcel-odsr v0.6.0 " +
-              "Find 0.6.0 in changelog for more details")
+GS_COMMAND = ("gease pyexcel-odsr v0.6.1 " +
+              "Find 0.6.1 in changelog for more details")
 NO_GS_MESSAGE = ("Automatic github release is disabled. " +
                  "Please install gease to enable it.")
 UPLOAD_FAILED_MSG = (
