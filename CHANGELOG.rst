@@ -1,6 +1,17 @@
 Change log
 ================================================================================
 
+0.6.1 - 31.12.2026
+--------------------------------------------------------------------------------
+
+**updated**
+
+#. preserve the original column positions of cells following merged ranges in
+   ODS and FODS files.
+#. correctly register FODS readers for file and memory inputs using text
+   streams.
+#. migrate tests from nose to pytest and replace Travis CI with GitHub Actions.
+
 0.6.0 - 10.10.2020
 --------------------------------------------------------------------------------
 
