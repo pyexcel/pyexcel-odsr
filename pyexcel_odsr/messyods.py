@@ -38,7 +38,8 @@ ODS_TABLE_MATCH = re.compile(
 )
 ODS_TABLE_NAME = re.compile(b'[^>]*?table:name="(.*?)"')
 ODS_ROW_MATCH = re.compile(
-    rb"(<table:table-row(?=[\s/>])[^>]*?(?:/>|>.*?</table:table-row>))", re.DOTALL
+    rb"(<table:table-row(?=[\s/>])[^>]*?(?:/>|>.*?</table:table-row>))",
+    re.DOTALL,
 )
 ODS_DOCUMENT_CLOSE_TAG = b"</office:document-content>"
 FODS_NAMESPACES_TAG_MATCH = re.compile(b"(<office:document[^>]*>)", re.DOTALL)
